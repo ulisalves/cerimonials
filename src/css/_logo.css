@@ -1,9 +1,11 @@
 .logo-studion {
   font-size: 2.375rem;
   font-weight: 900;
-  line-height: 1ch; /* relativa ao tamanho da altura do glifo 0 da fonte */
+  line-height: 1ch;
   text-transform: uppercase;
   text-align: right;
+  transform: translateX(-90px);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.55);
 }
 
 .logo-studion__subtitle {
@@ -15,4 +17,8 @@
 .logo-studion a {
   text-decoration: none;
   color: white;
+}
+
+.logo-studion .copy--primary {
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.65);
 }

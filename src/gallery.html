@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Conheça referências e inspirações para casamentos, festas de 15 anos e celebrações especiais com a Aline Eventos." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <link rel="stylesheet" href="fale-conosco.css" />
+    <title>Galeria | Aline Eventos</title>
+  </head>
+  <body class="gallery-page">
+    <header class="inner-hero gallery-hero">
+      <nav class="navbar">
+        <div class="container navbar__container">
+          <h1 class="logo-studion">
+            <a href="index.html" aria-label="Aline Eventos - Home">
+              Ali<span class="copy--primary">ne</span>
+              <span class="logo-studion__subtitle">Eventos</span>
+            </a>
+          </h1>
+          <ul class="navbar__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="testimonials.html">Depoimentos</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+          <button class="navbar__menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+      <img class="inner-hero__image" src="./images/Galeria de Eventos Inesquecíveis.jpg" alt="Ambiente preparado para uma celebração especial" />
+      <div class="inner-hero__overlay"></div>
+      <div class="container inner-hero__container">
+        <div class="inner-hero__copy">
+          <span class="inner-hero__eyebrow">Momentos que inspiram</span>
+          <h2>Galeria</h2>
+          <p>Ideias, detalhes e inspirações para celebrar histórias únicas.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="gallery-intro container">
+        <span class="section-eyebrow">Inspire-se</span>
+        <h2>Cada celebração tem seu encanto</h2>
+        <p>Explore algumas referências visuais para imaginar os detalhes do seu próximo evento. A decoração, o ambiente e cada escolha podem refletir a personalidade de quem celebra.</p>
+      </section>
+
+      <section class="gallery-grid container" aria-label="Galeria de inspirações">
+        <figure class="gallery-card">
+          <img src="./images/casamento-01.jpg" alt="Cerimônia de casamento ao ar livre com arco floral" loading="lazy" />
+          <figcaption>
+            <span>Amor em cada detalhe</span>
+            <h3>Casamentos</h3>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card gallery-card--wide">
+          <img src="./images/aniversario-15-anos-01.jpg" alt="Salão decorado para uma festa de 15 anos" loading="lazy" />
+          <figcaption>
+            <span>Uma noite para recordar</span>
+            <h3>Festas de 15 anos</h3>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card gallery-card--wide">
+          <img src="./images/aniversario-15-anos-01.jpg" alt="Salão decorado para uma festa de 15 anos" loading="lazy" />
+          <figcaption>
+            <span>Uma noite para recordar</span>
+            <h3>Festas de 15 anos</h3>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="gallery-cta">
+        <div class="container gallery-cta__content">
+          <div>
+            <span class="section-eyebrow">Vamos criar algo especial?</span>
+            <h2>Seu momento merece ser inesquecível.</h2>
+          </div>
+          <a href="contato.html" class="btn btn--quote">Planejar meu evento</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer inner-footer">
+      <div class="container inner-footer__container">
+        <div class="inner-footer__brand">
+          <h2 class="logo-studion">Ali<span class="copy--primary">ne</span><span class="logo-studion__subtitle">Eventos</span></h2>
+          <p>Transformando momentos especiais em memórias inesquecíveis.</p>
+        </div>
+        <div class="inner-footer__message">
+          <h3>Seu evento merece ser especial.</h3>
+          <button type="button" class="btn btn--quote js-open-contact-modal">
+            Fale conosco
+          </button>
+        </div>
+        <div class="inner-footer__links">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+          <a href="testimonials.html">Depoimentos</a>
+          <a href="contato.html">Contato</a>
+        </div>
+      </div>
+      <p class="inner-footer__copyright"><small>Aline Eventos - Todos os direitos reservados.</small></p>
+    </footer>
+
+    <!-- POP-UP FALE CONOSCO -->
+<div class="contact-modal" id="contact-modal" hidden>
+  <div class="contact-modal__overlay"></div>
+
+  <div
+    class="contact-modal__content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+  >
+    <button
+      type="button"
+      class="contact-modal__close"
+      aria-label="Fechar formulário"
+    >
+      &times;
+    </button>
+
+    <h2 id="contact-modal-title">Vamos conversar?</h2>
+
+    <p>
+      Conte um pouco sobre o que você está planejando.
+    </p>
+
+    <form id="contact-modal-form">
+      <div class="contact-modal__field">
+        <label for="modal-name">Nome</label>
+        <input
+          type="text"
+          id="modal-name"
+          name="nome"
+          placeholder="Seu nome"
+          required
+        />
+      </div>
+
+      <div class="contact-modal__field">
+        <label for="modal-phone">Telefone</label>
+        <input
+          type="tel"
+          id="modal-phone"
+          name="telefone"
+          placeholder="(00) 00000-0000"
+          required
+        />
+      </div>
+
+      <div class="contact-modal__field">
+        <label for="modal-email">E-mail</label>
+        <input
+          type="email"
+          id="modal-email"
+          name="email"
+          placeholder="seuemail@exemplo.com"
+          required
+        />
+      </div>
+
+      <div class="contact-modal__field">
+        <label for="modal-message">Mensagem</label>
+        <textarea
+          id="modal-message"
+          name="mensagem"
+          placeholder="Como podemos ajudar?"
+          rows="4"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--quote contact-modal__submit">
+        Enviar mensagem
+      </button>
+
+      <p
+        class="contact-modal__status"
+        id="contact-modal-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </form>
+  </div>
+</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

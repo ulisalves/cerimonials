@@ -25,4 +25,4 @@ npm start
 
 ### Questions? / Perguntas
 
-Send me an email at [bruce@cantarim.com](mailto:bruce@cantarim.com)
+Send me an email at [bruce@cantarim.com](mailto:ulisalves@gmail.com)
