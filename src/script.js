@@ -135,3 +135,29 @@ Obrigado!`,
   });
 
 });
+
+  // CARROSSEL DE DEPOIMENTOS
+
+  const $testimonialTrack = $(".testimonials-carousel__track");
+
+  $(".testimonials-carousel__arrow--prev").on("click", function () {
+    const cardWidth = $testimonialTrack
+      .find(".testimonial-card")
+      .first()
+      .outerWidth(true);
+
+    $testimonialTrack.stop().animate({
+      scrollLeft: $testimonialTrack.scrollLeft() - cardWidth
+    }, 350);
+  });
+
+  $(".testimonials-carousel__arrow--next").on("click", function () {
+    const cardWidth = $testimonialTrack
+      .find(".testimonial-card")
+      .first()
+      .outerWidth(true);
+
+    $testimonialTrack.stop().animate({
+      scrollLeft: $testimonialTrack.scrollLeft() + cardWidth
+    }, 350);
+  });
