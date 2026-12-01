@@ -197,3 +197,7 @@
   .inner-footer__message { text-align: center; }
   .inner-footer__links { grid-column: auto; align-items: center; }
 }
+
+.gallery-hero .navbar {
+  z-index: 2;
+}
