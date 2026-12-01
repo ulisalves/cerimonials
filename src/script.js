@@ -97,9 +97,11 @@ $(document).ready(() => {
 
 
   // NEWSLETTER
-  $(".footer__form").on("submit", (event) => {
+  $("#newsletter-form").on("submit", async function (event) {
     event.preventDefault();
 
+    const $form = $(this);
+    const $button = $form.find('button[type="submit"]');
     const email = $("#email").val().trim();
 
     if (!email) {
@@ -107,31 +109,43 @@ $(document).ready(() => {
       return;
     }
 
-    const emailOptions = {
-      Host: "smtp.yourisp.com",
-      Username: "username",
-      Password: "password",
-      To: "contato@studion.com",
-      From: email,
-      Subject: "Inscrição na newsletter",
-      Body: `Olá,
+    const originalButtonHtml = $button.html();
 
-Eu gostaria de ser adicionado na newsletter do site.
+    $button.prop("disabled", true);
+    $button.html('<i class="fas fa-spinner fa-spin"></i>');
 
-Meu email é ${email}.
+    try {
+      const response = await fetch(
+        "https://s3fqc0snxj7701b1.4rx.lambda-web.sa-east-1.on.aws/newsletter",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email })
+        }
+      );
 
-Obrigado!`,
-    };
+      const result = await response.json();
 
-    Email.send(emailOptions)
-      .then((message) => {
-        alert(message);
-      })
-      .catch((error) => {
-        console.error("Erro ao enviar newsletter:", error);
-        alert("Não foi possível enviar sua inscrição. Tente novamente.");
-      });
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Falha no envio.");
+      }
 
+      alert("Obrigado! Sua inscrição foi enviada com sucesso.");
+      $form[0].reset();
+
+    } catch (error) {
+      console.error("Erro ao enviar newsletter:", error);
+
+      alert(
+        "Não foi possível enviar sua inscrição. Tente novamente."
+      );
+
+    } finally {
+      $button.prop("disabled", false);
+      $button.html(originalButtonHtml);
+    }
   });
 
 });

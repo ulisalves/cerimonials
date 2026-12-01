@@ -171,14 +171,28 @@
           Ali<span class="copy--primary">ne</span>
           <span class="logo-studion__subtitle">Eventos</span>
         </h2>
-        <form class="footer__form">
-          <label for="email">receba news e promoções</label>
-          <div class="footer__form__email">
-            <input id="email" type="email" placeholder="email" />
-            <button class="footer__form-button" type="submit">
-              <i class="fas fa-paper-plane fa-2x"></i>
-            </button>
-          </div>
+        <form class="footer__form" id="newsletter-form">
+            <label for="email">receba news e promoções</label>
+
+            <div class="footer__form__email">
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+
+                <button
+                   class="footer__form-button"
+                   type="submit"
+                   aria-label="Enviar e-mail para newsletter"
+                  >
+                  <i class="fas fa-paper-plane fa-2x"></i>
+                </button>
+              </div>
         </form>
         <ul class="footer__social">
           <li>
@@ -209,7 +223,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-migrate/3.3.0/jquery-migrate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
-    <script src="https://smtpjs.com/v3/smtp.js"></script>
+   
     <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.0/jquery.waypoints.min.js"></script>
    <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.min.js"></script>
     <script src="./script.js"></script>
