@@ -188,7 +188,63 @@ $contactForm.on("submit", async function (event) {
     }
   });
 
+    // SOLICITAÇÃO DE ORÇAMENTO
+  $("#budget-form").on("submit", async function (event) {
+    event.preventDefault();
+
+    const $form = $(this);
+    const $button = $form.find('button[type="submit"]');
+    const originalButtonHtml = $button.html();
+
+    const formData = {
+      name: $("#name").val().trim(),
+      email: $("#email").val().trim(),
+      phone: $("#phone").val().trim(),
+      eventType: $("#event-type").val(),
+      eventDate: $("#event-date").val(),
+      message: $("#message").val().trim()
+    };
+
+    $button.prop("disabled", true);
+    $button.text("Enviando solicitação...");
+
+    try {
+      const response = await fetch(
+        "https://s3fqc0snxj7701b1.4rx.lambda-web.sa-east-1.on.aws/cotacao",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Falha ao enviar orçamento.");
+      }
+
+      alert("Sua solicitação de orçamento foi enviada com sucesso!");
+      $form[0].reset();
+
+    } catch (error) {
+      console.error("Erro ao solicitar orçamento:", error);
+
+      alert(
+        "Não foi possível enviar sua solicitação. Tente novamente."
+      );
+
+    } finally {
+      $button.prop("disabled", false);
+      $button.html(originalButtonHtml);
+    }
+  });
+
 });
+
+
 
   // CARROSSEL DE DEPOIMENTOS
 
