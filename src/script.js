@@ -41,15 +41,55 @@ $(document).ready(() => {
     }
   });
 
-  // ENVIO TEMPORARIAMENTE AGUARDANDO BACKEND
+// ENVIO DO FORMULÁRIO FALE CONOSCO
+$contactForm.on("submit", async function (event) {
+  event.preventDefault();
 
-  $contactForm.on("submit", function (event) {
-    event.preventDefault();
+  const $status = $("#contact-modal-status");
+  const $submitButton = $contactForm.find(".contact-modal__submit");
 
-    $("#contact-modal-status").text(
-      "O formulário está pronto. O envio será habilitado após a integração com o servidor."
+  const formData = {
+    name: $("#modal-name").val().trim(),
+    phone: $("#modal-phone").val().trim(),
+    email: $("#modal-email").val().trim(),
+    message: $("#modal-message").val().trim()
+  };
+
+  $submitButton.prop("disabled", true);
+  $status.text("Enviando mensagem...");
+
+  try {
+    const response = await fetch(
+      "https://s3fqc0snxj7701b1.4rx.lambda-web.sa-east-1.on.aws/fale-conosco",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      }
     );
-  });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Não foi possível enviar a mensagem.");
+    }
+
+    $status.text("Mensagem enviada com sucesso!");
+    $contactForm[0].reset();
+
+  } catch (error) {
+    console.error("Erro ao enviar formulário:", error);
+
+    $status.text(
+      "Não foi possível enviar sua mensagem. Tente novamente."
+    );
+
+  } finally {
+    $submitButton.prop("disabled", false);
+  }
+});
 
 
   // MENU RESPONSIVO
