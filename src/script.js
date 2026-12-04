@@ -242,32 +242,168 @@ $contactForm.on("submit", async function (event) {
     }
   });
 
+    // POP-UP ENVIAR DEPOIMENTO
+
+  const $testimonialModal = $("#testimonial-modal");
+  const $testimonialForm = $("#testimonial-modal-form");
+  let $lastTestimonialTrigger = null;
+
+  function openTestimonialModal() {
+    if (!$testimonialModal.length) return;
+
+    $lastTestimonialTrigger = $(document.activeElement);
+
+    $testimonialModal.prop("hidden", false);
+    $("body").addClass("testimonial-modal-open");
+
+    $("#testimonial-name").trigger("focus");
+  }
+
+  function closeTestimonialModal() {
+    if (!$testimonialModal.length) return;
+
+    $testimonialModal.prop("hidden", true);
+    $("body").removeClass("testimonial-modal-open");
+
+    if ($lastTestimonialTrigger && $lastTestimonialTrigger.length) {
+      $lastTestimonialTrigger.trigger("focus");
+    }
+  }
+
+  $(".js-open-testimonial-modal").on("click", openTestimonialModal);
+
+  $(".testimonial-modal__close").on("click", closeTestimonialModal);
+
+  $(".testimonial-modal__overlay").on("click", closeTestimonialModal);
+
+  $(document).on("keydown", function (event) {
+    if (event.key === "Escape" && !$testimonialModal.prop("hidden")) {
+      closeTestimonialModal();
+    }
+  });
+
+    // ENVIO DO FORMULÁRIO DE DEPOIMENTO
+
+  $testimonialForm.on("submit", async function (event) {
+    event.preventDefault();
+
+    const $status = $("#testimonial-modal-status");
+    const $submitButton = $testimonialForm.find('button[type="submit"]');
+
+    const formData = {
+      name: $("#testimonial-name").val().trim(),
+      category: $("#testimonial-category").val(),
+      message: $("#testimonial-message").val().trim()
+    };
+
+    $submitButton.prop("disabled", true);
+    $status.text("Enviando seu depoimento...");
+
+    try {
+      const response = await fetch(
+        "https://s3fqc0snxj7701b1.4rx.lambda-web.sa-east-1.on.aws/depoimento",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Falha ao enviar depoimento.");
+      }
+
+      $status.text(
+        "Seu depoimento foi recebido e será analisado. Após aprovação, poderá ser publicado em nosso site."
+      );
+
+      $testimonialForm[0].reset();
+
+    } catch (error) {
+      console.error("Erro ao enviar depoimento:", error);
+
+      $status.text(
+        "Não foi possível enviar seu depoimento. Tente novamente."
+      );
+
+    } finally {
+      $submitButton.prop("disabled", false);
+    }
+  });
+
 });
-
-
 
   // CARROSSEL DE DEPOIMENTOS
 
-  const $testimonialTrack = $(".testimonials-carousel__track");
 
-  $(".testimonials-carousel__arrow--prev").on("click", function () {
-    const cardWidth = $testimonialTrack
-      .find(".testimonial-card")
-      .first()
-      .outerWidth(true);
+const depoimentos = [
+  {
+    categoria: "Aniversário",
+    texto: "Estava tudo lindo! Tudo foi organizado com muito carinho. Adorei a festa!"
+  },
+  {
+    categoria: "Casamento",
+    texto: "Foi tudo maravilhoso. Cada detalhe tornou nosso dia ainda mais especial."
+  },
+  {
+    categoria: "Festa de 15 anos",
+    texto: "Uma noite inesquecível! Tudo estava perfeito e superou nossas expectativas."
+  }
+];
 
-    $testimonialTrack.stop().animate({
-      scrollLeft: $testimonialTrack.scrollLeft() - cardWidth
-    }, 350);
+const $testimonialTrack = $(".testimonials-carousel__track");
+
+// Cria e adiciona um cartão ao carrossel
+function adicionarDepoimento(depoimento) {
+  const $card = $("<article>", {
+    class: "testimonial-card"
   });
 
-  $(".testimonials-carousel__arrow--next").on("click", function () {
-    const cardWidth = $testimonialTrack
-      .find(".testimonial-card")
-      .first()
-      .outerWidth(true);
-
-    $testimonialTrack.stop().animate({
-      scrollLeft: $testimonialTrack.scrollLeft() + cardWidth
-    }, 350);
+  const $category = $("<span>", {
+    class: "testimonial-card__category",
+    text: depoimento.categoria
   });
+
+  const $quote = $("<span>", {
+    class: "testimonial-card__quote",
+    "aria-hidden": "true",
+    text: "“"
+  });
+
+  const $text = $("<p>", {
+    text: depoimento.texto
+  });
+
+  $card.append($category, $quote, $text);
+  $testimonialTrack.append($card);
+}
+
+// Alimenta o carrossel com os depoimentos cadastrados
+depoimentos.forEach(adicionarDepoimento);
+
+// Navegação do carrossel
+$(".testimonials-carousel__arrow--prev").on("click", function () {
+  const cardWidth = $testimonialTrack
+    .find(".testimonial-card")
+    .first()
+    .outerWidth(true);
+
+  $testimonialTrack.stop().animate({
+    scrollLeft: $testimonialTrack.scrollLeft() - cardWidth
+  }, 350);
+});
+
+$(".testimonials-carousel__arrow--next").on("click", function () {
+  const cardWidth = $testimonialTrack
+    .find(".testimonial-card")
+    .first()
+    .outerWidth(true);
+
+  $testimonialTrack.stop().animate({
+    scrollLeft: $testimonialTrack.scrollLeft() + cardWidth
+  }, 350);
+});
